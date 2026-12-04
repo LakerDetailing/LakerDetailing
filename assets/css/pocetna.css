@@ -40,7 +40,9 @@ body.light .faq-item{border-color:rgba(0,0,0,.08)}
   }}
 
 /* HERO */
-#hero{height:100vh;min-height:100svh;min-height:100dvh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* Visina je 100svh, NIKAD dvh: dvh se na telefonu menja čim se traka adrese sakrije/pojavi,
+   pa je hero rastao i skupljao se pri skrolovanju i cela strana je skakala gore-dole (2026-12-04). */
+#hero{height:100vh;height:100svh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hbg-img{position:absolute;inset:0}
 .hbg-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(.45) saturate(.8)}
 .hbg-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.2) 0%,rgba(8,8,8,.15) 40%,rgba(8,8,8,.7) 75%,var(--black) 100%)}
@@ -303,7 +305,7 @@ body.bg-freeze .hs-line,body.bg-freeze .mq-t,body.bg-freeze .loc-pin::after{anim
   .phi-left .phi-img{height:clamp(280px,72vw,420px)}
   .he-scroll{display:none}}
 @media(max-width:480px){
-  #hero{min-height:100svh;min-height:100dvh}
+  #hero{min-height:100svh}
   .hc{
     max-width:calc(100vw - 28px);
     padding:18px 14px 20px;
