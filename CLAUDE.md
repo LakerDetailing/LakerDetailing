@@ -328,6 +328,14 @@ Gašenje: obriši taj unos i push.
 | Boost | €275 | €285 | €310 | €325 |
 | Laker | €499 | €510 | €530 | €545 |
 
+**FAROVI SU SAKRIVENI SA SAJTA od 2026-12-16 (verzija 105)** — vlasnik ih trenutno ne radi. Strana
+`poliranje-farova.html` je OSTALA u repou, ali `/poliranje-farova` (i `.html`) privremeno (302) vodi na `/usluge`
+(prvi unosi u `redirects` u [vercel.json](vercel.json)). Kartice na `/usluge` i `/poliranje-laka`, red u `#pojedinacne`
+i linkovi u futeru 7 strana su u HTML komentaru sa oznakom `FAROVI SAKRIVENI` (grupa na cenovniku je sada „Stakla").
+Iz JSON-LD-a (usluge, cenovnik), meta opisa `/usluge`, `llms.txt`, `sitemap.xml` i `TOPLO` u service-worker.js farovi su
+OBRISANI. **Vraćanje:** obriši 2 redirecta, skini komentare (`grep -rn "FAROVI SAKRIVENI"`), vrati ostalo iz commita pre
+verzije 105, pa `node tools-csp-hashes.js` → vercel.json, IndexNow i sitemap ponovo. Na flajeru i vizit karti farova nema.
+
 **Poliranje farova NE ulazi ni u jedan paket** (vlasnik 2026-09-15: samo kao posebna usluga). Izbačeno iz
 kartica Boost i Laker i njihovog JSON-LD opisa na [cenovnik.html](cenovnik.html), iz rečenice o Laker paketu na
 `/keramicka-zastita` i iz kutije „Ulazi u paket" na `/poliranje-farova` (kutija obrisana cela). Samostalno ostaje:

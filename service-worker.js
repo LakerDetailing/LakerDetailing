@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'laker-pwa-v104';
+const CACHE_VERSION = 'laker-pwa-v105';
 const SHELL_CACHE = `shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -19,7 +19,8 @@ const SHELL_ASSETS = [
 const TOPLO = [
   '/', '/usluge', '/cenovnik',
   '/premium-pranje', '/detailing-auta', '/poliranje-laka',
-  '/keramicka-zastita', '/poliranje-farova'
+  '/keramicka-zastita'
+  // '/poliranje-farova' — sakriveno 2026-12-16 (preusmerava se na /usluge), vratiti kad se farovi vrate
 ];
 
 self.addEventListener('install', event => {
