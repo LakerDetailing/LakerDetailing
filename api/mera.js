@@ -57,6 +57,10 @@ function odrediBrauzer(ua) {
   return 'ostalo';
 }
 
+// QR kodovi sa štampe — adresa nosi ?izvor=<ime>. Samo ova imena se primaju,
+// sve drugo iz adrese se ignoriše (niko ne može da izmisli svoj kanal).
+const QR_IZVORI = new Set(['flajer', 'vizitka']);
+
 // ── Odakle je posetilac došao ─────────────────────────────
 function odrediKanal(izvor, putanja) {
   const h = String(izvor || '').toLowerCase();
@@ -153,12 +157,14 @@ module.exports = async function handler(req, res) {
     catch { izvor = null; }
   }
 
+  const qr = QR_IZVORI.has(String(telo.q || '')) ? String(telo.q) : null;
+
   const zajedno = {
     poseta_id: dnevniOtisak(ip, ua),
     sesija_id: sesija,
     putanja,
-    izvor:   izvor || 'direktno',
-    kanal:   odrediKanal(izvor, putanja),
+    izvor:   qr ? 'qr-' + qr : (izvor || 'direktno'),
+    kanal:   qr || odrediKanal(izvor, putanja),
     uredjaj: odrediUredjaj(ua, telo.w),
     brauzer: odrediBrauzer(ua),
     zemlja:  tekst(req.headers['x-vercel-ip-country'], 8),

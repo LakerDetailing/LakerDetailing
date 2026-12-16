@@ -55,14 +55,17 @@
   var zajedno = {
     s: SESIJA,
     p: location.pathname.slice(0, 120),
-    r: document.referrer || ''
+    r: document.referrer || '',
+    // QR sa štampe (flajer, vizit karta) nosi ?izvor=… — skener ne šalje
+    // referrer, pa bi se bez ovoga video samo kao „direktno" (2026-12-16).
+    q: (/[?&]izvor=([a-z0-9-]{2,20})(&|$)/.exec(location.search) || [])[1] || ''
   };
 
   // ── 3. Slanje ───────────────────────────────────────────
   function posalji(zavrsno) {
     if (!red.length) return;
     var telo = JSON.stringify({
-      s: zajedno.s, p: zajedno.p, r: zajedno.r, w: window.innerWidth || 0, e: red
+      s: zajedno.s, p: zajedno.p, r: zajedno.r, q: zajedno.q, w: window.innerWidth || 0, e: red
     });
     red = [];
 

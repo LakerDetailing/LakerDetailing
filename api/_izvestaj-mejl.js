@@ -99,6 +99,8 @@ const IME_KANALA = {
   youtube:   'Sa YouTube-a',
   poruka:    'Neko im poslao link (WhatsApp, Viber…)',
   direktno:  'Sami ukucali adresu ili sačuvana strana',
+  flajer:    'Skenirali QR sa flajera',
+  vizitka:   'Skenirali QR sa vizit karte',
   ostalo:    'Sa nekog drugog sajta'
 };
 
@@ -549,6 +551,9 @@ function sastaviMejl(sada, pre, dodatno, od, doo, opcije) {
     const k = kanali[0];
     let odg = 'Najviše ih dođe <b>' + bez((IME_KANALA[k.kanal] || k.kanal).toLowerCase()) + '</b> (' + ljudi(k.ljudi) + ').';
     if (google && posetioci) odg += ' Google ti je doveo <b>' + odDeset(google, posetioci) + '</b> ljudi — to donosi tvoja pozicija na Googlu.';
+    // QR sa štampe se piše UVEK, i kad je 0 — vlasnik želi da vidi da li flajeri i vizitke rade (2026-12-16).
+    const qrN = (ime) => (kanali.find(x => x.kanal === ime) || {}).ljudi || 0;
+    odg += ' QR kod sa štampe: flajer <b>' + ljudi(qrN('flajer')) + '</b>, vizit karta <b>' + ljudi(qrN('vizitka')) + '</b>.';
     h += odgovor(odg);
     const max = Math.max.apply(null, kanali.map(x => x.ljudi));
     let r = '';

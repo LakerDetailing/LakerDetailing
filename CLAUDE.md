@@ -435,7 +435,7 @@ Vlasnik dobija **svakog ponedeljka oko 12h** mejl sa svim brojkama sa sajta. Mer
 
 | Deo | Fajl | Šta radi |
 |---|---|---|
-| Sakupljanje | `assets/js/mera.js` | Učitan na SVIH 9 strana (`?v=8`). **Ne čitati `innerWidth`/`scrollHeight` pri startu** — skripta ide pre prvog paint-a, pa to tera layout cele strane (PageSpeed forced reflow ~1 s, 2026-09-03); širina se čita pri slanju, dubina posle paint-a. **Odgovor sa `/api/mera` se MORA pročitati (`r.text()`), pa makar i baciti** — nepročitano telo Chrome drži kao otvoren tok, DevTools nikad ne javi „završeno", pa su Lighthouse i PageSpeed na svih 8 strana čekali 45 s i prijavljivali „strana se učitava presporo" sa nepotpunim rezultatom (nađeno i popravljeno 2026-09-03). `keepalive` samo na završnom paketu. Šalje `pregled`, `klik`, `sekcija`, `kraj` na `/api/mera`. Od 2026-09-03 beleži i interne prelaze (`klik` naziv `ka:/cenovnik#sastavi`), izbor veličine na cenovniku (`velicina:veliki`), `paket-detalji`, a kao „sekcije" meri i `.usl-block[id]` / `.usl-aside#cena` na stranama usluga |
+| Sakupljanje | `assets/js/mera.js` | Učitan na SVIH 9 strana (`?v=9`). **Ne čitati `innerWidth`/`scrollHeight` pri startu** — skripta ide pre prvog paint-a, pa to tera layout cele strane (PageSpeed forced reflow ~1 s, 2026-09-03); širina se čita pri slanju, dubina posle paint-a. **Odgovor sa `/api/mera` se MORA pročitati (`r.text()`), pa makar i baciti** — nepročitano telo Chrome drži kao otvoren tok, DevTools nikad ne javi „završeno", pa su Lighthouse i PageSpeed na svih 8 strana čekali 45 s i prijavljivali „strana se učitava presporo" sa nepotpunim rezultatom (nađeno i popravljeno 2026-09-03). `keepalive` samo na završnom paketu. Šalje `pregled`, `klik`, `sekcija`, `kraj` na `/api/mera`. Od 2026-09-03 beleži i interne prelaze (`klik` naziv `ka:/cenovnik#sastavi`), izbor veličine na cenovniku (`velicina:veliki`), `paket-detalji`, a kao „sekcije" meri i `.usl-block[id]` / `.usl-aside#cena` na stranama usluga |
 | Prijem | [api/mera.js](api/mera.js) | Filtrira robote, izvodi anonimni otisak, upisuje u `stat_dogadjaji` |
 | Računanje | SQL `stat_izvestaj(od, do)` **v2** + `stat_nedelje(kraj, koliko)` | Sve agregacije u bazi, `security invoker`, `execute` samo za `service_role`. v2 (migracija `stat_izvestaj_v2_po_stranama`, 2026-09-03) vraća i: `strane` (ljudi, otvaranja, vreme, dubina, ulazi, izlazi, kontakt_ljudi po strani), `ulazi`, `prelazi` (sa→na), `kanali` **po PRVOM otvaranju** (interni link više ne pravi „direktno"), `izvori`, `brauzeri`, `zemlje`, `sekcije` po strani sa `od_ukupno`, `kontakti_po_strani`, `ostali_klikovi`, `vreme_posete` (zbir kroz sve strane), `strana_po_poseti`, `vise_strana`, `vratili_se` |
 | Mejl | [api/izvestaj.js](api/izvestaj.js) | Sastavi HTML i pošalje preko Brevo na detailinglaker@gmail.com |
@@ -449,6 +449,13 @@ Vlasnik dobija **svakog ponedeljka oko 12h** mejl sa svim brojkama sa sajta. Mer
 > rezervu. Ručno pokretanje sad može i sa `Authorization: Bearer <CRON_SECRET>` umesto `kljuc=`.
 > Pravilo ponavljanja: **ponedeljkom šalje uvek** (osim ako je uspešno slanje bilo pre <20h), ostalim
 > danima samo nadoknada ako je od poslednjeg uspeha prošlo >8 dana — ručna proba subotom ne pojede ponedeljak.
+
+**QR sa štampe (2026-12-16, verzija 104):** flajer i vizit karta imaju QR na `/cenovnik?izvor=flajer` odnosno
+`?izvor=vizitka`. Skener ne šalje referrer, pa `mera.js` čita `izvor` iz adrese i šalje ga kao `q`; `api/mera.js` prima
+SAMO imena iz `QR_IZVORI` (`flajer`, `vizitka`) i upisuje ih kao `kanal` (izvor `qr-flajer`/`qr-vizitka`). Mejl ih ima u
+`IME_KANALA` i u „Kako su našli sajt?" UVEK piše „QR kod sa štampe: flajer N, vizit karta M" (i kad je 0). Nova štampa sa
+QR-om → novo ime u `QR_IZVORI` + `IME_KANALA` + ta rečenica. Fajlovi za štampu su van repoa:
+`D:\d Destkop\sajt laker\FLAJER-ZA-STAMPU` i `VIZITKA-ZA-STAMPU`.
 
 **Zašto dnevni cron a ne nedeljni:** Hobby plan dozvoljava 2 crona i pravila oko učestalosti su labava, pa se dan bira u kodu (`danBeograda() === 1`). Vercel ume da zakasni do sat vremena. 10:00 UTC = **12h leti, 11h zimi** u Srbiji — tačniji sat nije moguć jer cron ide po UTC-u, a ne prati letnje računanje vremena.
 
